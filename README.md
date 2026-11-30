@@ -6,6 +6,13 @@ Demo de **Sistema Vincular Business** para gimnasios: el sistema completo de rav
 - Usuarios de prueba: ADMIN 1234 · Supervisor 1111 · Mostrador 0000 · Entrenador 2468
 - App del socio: `/socio.html` (sin enlace muestra un ejemplo; cada socio recibe la suya por WhatsApp desde su ficha)
 
+## V27.45 · estética Vincular Business (29/11/2026)
+- **Barra lateral nueva** en secciones con íconos de color. El módulo Gimnasio pasa de una sola entrada con 16 pestañas a cuatro: **Inicio y panel** · **Socios y acceso** (acceso, socios, membresías, packs, categorías) · **Clases y entrenamiento** (clases, rutinas, WOD, máquinas, academia) · **Canchas y lockers**. Cada rubro sigue mostrando sólo lo suyo.
+- **«¿Qué querés hacer?»** arriba del Resumen: Vender, Control de acceso, Socios, Membresías, Clases de hoy, Rutinas, Caja y Atención.
+- **Datos completos:** 5 semanas de ventas, caja abierta con las ventas de hoy y **un cierre de caja sellado por día**.
+- Finanzas y Contabilidad no se muestran (se habilitan sólo si el cliente las pide).
+- Capa en `fuente/p11v-cfg.js` (secciones y botones del gimnasio) + `fuente/p11v-vbnuevo.js` (común a las demos).
+
 ## Módulo Gimnasio (una entrada en la barra, con pestañas)
 
 - **Acceso:** QR de la app, tarjeta NFC (lector USB) o documento. Verde, amarillo o rojo según la cuota, el período de gracia, la membresía congelada, las sesiones de la semana, la declaración de salud, el saldo en cuenta corriente y el aforo. Personas adentro, salida y modo tótem.

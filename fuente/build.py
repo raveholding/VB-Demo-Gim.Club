@@ -60,6 +60,9 @@ if PROFILE=='gym' and os.path.exists('p11e-rubros.js'): parts.insert(parts.index
 # V26.37 · Centro Inteligente (p10-centro.js): módulo aislado.
 # V26.40: aprobado por el dueño para Almacén RAVE (apagado por defecto; lo activa el administrador). Kini no lo lleva salvo CI=1.
 # raveV2 (solo) y Kini no llevan el Centro Inteligente: es de raveV3 y de Almacén RAVE (apagado)
+# V27.45 · estética Vincular Business (barra en secciones con íconos, botones grandes, cierres de ejemplo, sin Finanzas)
+if PROFILE=='gym' and os.path.exists('p11v-vbnuevo.js'):
+    i=parts.index('p5-menu-boot.js');parts[i:i]=['p11v-cfg.js','p11v-vbnuevo.js']
 if (V in ('demo','cliente') and PROFILE not in('kini','solo','gym','nc')) or os.environ.get('CI')=='1': parts.append('p10-centro.js')
 # V26.42 · Equipo SVB R2AVE (p10b-r2ave.js): extensión del Centro Inteligente SÓLO para la demo raveV2 hasta que el dueño
 # apruebe la demostración. El cliente (Almacén RAVE) y Kini NO la llevan; con R2AVE=1 se fuerza (pruebas).
