@@ -6,6 +6,12 @@ Demo de **Sistema Vincular Business** para gimnasios: el sistema completo de rav
 - Usuarios de prueba: ADMIN 1234 · Supervisor 1111 · Mostrador 0000 · Entrenador 2468
 - App del socio: `/socio.html` (sin enlace muestra un ejemplo; cada socio recibe la suya por WhatsApp desde su ficha)
 
+## V27.46 · cobros, legales de la web y venta fraccionada (30/11/2026)
+- **Vender fraccionado:** en Vender, cada renglón tiene «✂️ Fraccionar»: ¼, ½, ¾, otra fracción, por importe ($) o unidades sueltas del envase (cigarrillos, huevos, caramelos); el precio y el stock se descuentan en proporción.
+- **Aviso de transferencias:** cuando una venta o cobro entra por transferencia o QR, el sistema confirma **por voz** y con **notificación** que la plata ya impactó (botón «💸 Cobros» con el historial, voz y notificaciones activables y «Simular transferencia»). En la demo la acreditación es simulada; en el sistema del cliente se conecta con su cuenta de Mercado Pago u otra billetera.
+- **Pie de la web:** razón social, CUIT, condición frente al IVA, domicilio y contacto, con el **QR de Data Fiscal (F. 960/D de ARCA)** y el **botón de arrepentimiento** (Res. 424/2020): sin registrarse, entrega un código de identificación al instante y el pedido aparece en «💸 Cobros → Arrepentimientos». Los datos fiscales son de ejemplo.
+- Módulo común en `fuente/comercio/vb_comercio.js` con la configuración `fuente/comercio/vb_comercio_cfg.js`; se aplica con `python3 fuente/comercio/vb_comercio.py index.html` (incluido en el armado).
+
 ## V27.45 · estética Vincular Business (29/11/2026)
 - **Barra lateral nueva** en secciones con íconos de color. El módulo Gimnasio pasa de una sola entrada con 16 pestañas a cuatro: **Inicio y panel** · **Socios y acceso** (acceso, socios, membresías, packs, categorías) · **Clases y entrenamiento** (clases, rutinas, WOD, máquinas, academia) · **Canchas y lockers**. Cada rubro sigue mostrando sólo lo suyo.
 - **«¿Qué querés hacer?»** arriba del Resumen: Vender, Control de acceso, Socios, Membresías, Clases de hoy, Rutinas, Caja y Atención.
