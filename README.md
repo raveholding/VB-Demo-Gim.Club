@@ -90,3 +90,7 @@ Desarrollado por **Vincular Business** · Celular (387) 4484132 · https://www.v
 - Mismo rediseño que Almacén RAVE en todas las pantallas: Inventario de a 60 y en tarjetas en el celular, Caja con botones grandes arriba, Mermas, toda tabla que no entra pasa a tarjetas, ayudas largas plegadas en «ℹ️ Ayuda», notas técnicas fuera de la vista del dueño y sin marcas «[VERIFICAR]».
 - Sin notificaciones push ni avisos del navegador (no se pide permiso).
 - Se agrega con `python3 tools/vb_diseno.py index.html` (después de `vb_post.py`); el código está en `tools/vb_diseno.js`.
+
+## V27.59 · Fotos en el ticket y Apariencia (01/12/2026)
+- En Vender, cada línea del ticket muestra la foto del producto (o su inicial si todavía no tiene foto).
+- Configuración → Apariencia: Claro / Oscuro / Sistema con interruptores y «Tamaño de letra» Pequeña / Mediana / Grande (se guarda en cada equipo).
