@@ -8,8 +8,7 @@
      canal de control (el portero la muestra y la dice) y llega al celular de la visita. Si otro ya respondió, el aviso lo muestra;
    · «Abrir panel de seguridad» abre SeguridadRave. La puerta NO se abre desde acá (sigue siendo con PIN, pase, NFC o el panel);
    · pánico y coacción son SILENCIOSOS: por defecto sólo los ve quien tiene el permiso «security_alarm», sin sonido;
-   · con la pestaña en segundo plano, notificación del equipo (si se habilitó en ese equipo);
-   · todo queda en la auditoría (sin los temas, que funcionan como contraseña: viajan cifrados con la llave del comercio).
+· todo queda en la auditoría (sin los temas, que funcionan como contraseña: viajan cifrados con la llave del comercio).
    Protocolo (compatible con el servidor y con el panel sin servidor de SeguridadRave):
      tema de avisos P: {title,message,priority,tags,actions:[{body:'{"type":"reply","id","code"}'}],attachment}
      control P-c: {type:'reply',id,code}            · timbre QR Q: {type:'ring',id,name,msg}   · respuestas Q-r: {type:'reply',id,code,text} */
@@ -80,8 +79,7 @@ function ptPaint(){let b=$('#pt-stack');if(!PT.al.length||!ptCanSee()){if(b)b.re
  ${a.st==='resp'?`<p class="pt-ok">✓ Respondió ${esc(a.resBy)}: <b>${esc(a.resTxt)}</b></p>`:a.st==='enviando'?'<p class="sm mut">Enviando respuesta…</p>':''}
  <div class="pt-b">${a.resp&&a.st!=='resp'&&a.st!=='enviando'?Object.keys(PT_RESP).map(k=>`<button type="button" class="btn sm ${k==='voy'?'gold':''}" data-act="ptReply" data-id="${esc(a.id)}" data-c="${k}">${PT_RESP[k]}</button>`).join(''):''}
  <a class="btn sm" href="${esc(url)}" target="svb_seguridad" rel="noopener" data-act="ptOpen" data-id="${esc(a.id)}">Abrir panel de seguridad ↗</a>${a.st==='sonando'&&ptDev().son&&!a.silent?`<button type="button" class="btn sm ghost" data-act="ptMute" data-id="${esc(a.id)}">Silenciar</button>`:''}</div></section>`).join('');}
-function ptNotify(a){if(!document.hidden||!ptDev().notif||typeof Notification==='undefined'||Notification.permission!=='granted'||a.silent)return;
- try{const n=new Notification((a.via==='qr'||a.via==='puerta'?'🔔 ':a.urg?'⚠️ ':'')+a.tit,{body:a.txt||'',tag:'pt-'+a.id,requireInteraction:true,icon:a.photo||undefined});n.onclick=()=>{try{window.focus();}catch(e){}n.close();};}catch(e){}}
+function ptNotify(){}
 async function ptPub(topic,obj){try{const r=await fetch(PT_SRV+'/'+encodeURIComponent(topic),{method:'POST',body:JSON.stringify(obj)});return r.ok;}catch(e){return false;}}
 async function ptReply(id,code){const a=PT.al.find(x=>x.id===id),k=ptKeys||{};if(!a||!PT_RESP[code])return false;if(!can('security'))return toast('Sin permiso para responder el timbre',1),false;
  a.st='enviando';clearInterval(a.timer);ptPaint();
@@ -110,7 +108,6 @@ reg('seguridad','Seguridad y portero','shield','security',()=>{const c=ptCfg(),d
  <div class="card"><h3>Este equipo</h3><p class="sm mut">Se elige en cada computadora o celular.</p>
   <label class="chk"><input type="checkbox" id="ptd-on" ${d.on?'checked':''}> Recibir timbres y alertas en este equipo</label>
   <label class="chk"><input type="checkbox" id="ptd-son" ${d.son?'checked':''}> Sonar (din-don y alarma)</label>
-  <label class="chk"><input type="checkbox" id="ptd-not" ${d.notif?'checked':''}> Notificación del equipo cuando el sistema está en segundo plano</label>
   <div class="row"><button class="btn" data-act="ptDevSave">Guardar en este equipo</button></div>
   <h4>Cómo responder</h4><ul class="sm"><li>El aviso aparece arriba a la derecha en cualquier pantalla, con la foto si el portero la manda.</li><li><b>Ya voy · Un momento · Dejar en la puerta · No atendemos</b>: el portero lo dice y la visita lo ve en su celular.</li><li>La puerta <b>no</b> se abre desde acá: se abre con PIN, pase, NFC o desde el panel de seguridad.</li></ul></div></div>
  ${adm?ptCfgCardHtml():''}`;},()=>{ptPaintState();});
@@ -125,9 +122,9 @@ function ptCfgCardHtml(){const c=ptCfg(),k=ptKeys||{};const roles=Object.keys(S.
  <label for="pt-pan">Pánico y coacción (alertas silenciosas)</label><select id="pt-pan"><option value="admin" ${c.panico==='admin'?'selected':''}>Sólo a quien tiene «Alertas silenciosas de seguridad», sin sonido (recomendado)</option><option value="todos" ${c.panico==='todos'?'selected':''}>A todos los que atienden el timbre</option><option value="nunca" ${c.panico==='nunca'?'selected':''}>No mostrarlas en el sistema (sólo en el celular de los dueños)</option></select>
  <h4>Quién atiende el timbre</h4><p class="sm mut">Permiso «Seguridad y portero». El administrador lo tiene siempre.</p><div class="row">${roles.map(r=>`<label class="chk"><input type="checkbox" class="pt-role" value="${esc(r)}" ${(S.roles[r]||[]).includes('security')?'checked':''}> ${esc(r)}</label>`).join('')}</div>
  <div class="row"><button class="btn gold" data-act="ptCfgSave">Guardar</button>${k.p||k.q?'<button class="btn ghost" data-act="ptForget">Borrar los temas</button>':''}</div></div>`;}
-A.ptDevSave=()=>{const d={on:$('#ptd-on').checked,son:$('#ptd-son').checked,notif:$('#ptd-not').checked};
+A.ptDevSave=()=>{const d={on:$('#ptd-on').checked,son:$('#ptd-son').checked,notif:false};
  const fin=()=>{ptDevSave(d);PT.key='~';ptConnect();toast('Guardado en este equipo');rerender();};
- if(d.notif&&typeof Notification!=='undefined'&&Notification.permission!=='granted'){Notification.requestPermission().then(p=>{if(p!=='granted'){d.notif=false;toast('El navegador no permitió las notificaciones.',1);}fin();}).catch(fin);}else fin();};
+ fin();};
 A.ptCfgSave=async()=>{if(!can('config'))return toast('Sólo el administrador',1);if(ptCloud()&&!cl.dek)return toast('Entrá con la nube para guardar los temas cifrados.',1);
  const c=ptCfg(),k=Object.assign({},ptKeys||{});const vp=val('pt-p').trim(),vq=val('pt-q').trim().replace(/^.*#t=/,'');
  if(vp){if(!PT_TOK.test(vp))return toast('El tema de avisos tiene 10 a 64 letras, números, «-» o «_».',1);k.p=vp;}
