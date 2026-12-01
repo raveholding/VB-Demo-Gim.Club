@@ -92,3 +92,8 @@ Para la tablet o el celular de la entrada. Se abre desde Gimnasio › Acceso ›
 
 ## V27.49 · Productos sin foto con ícono
 - En Vender, los productos que no tienen foto muestran un **ícono del producto sobre un color suave** (🧉 yerba, 🍷 vino, ⌚ reloj, 🧢 gorra…) en lugar del carrito gris. Si no hay ícono para ese producto, va la inicial. Es sólo visual: no cambia los datos.
+
+## V27.50 · Rediseño de pantallas (30/11/2026)
+- Mismo rediseño que Almacén RAVE en todas las pantallas: Inventario de a 60 y en tarjetas en el celular, Caja con botones grandes arriba, Mermas, toda tabla que no entra pasa a tarjetas, ayudas largas plegadas en «ℹ️ Ayuda», notas técnicas fuera de la vista del dueño y sin marcas «[VERIFICAR]».
+- Sin notificaciones push ni avisos del navegador (no se pide permiso).
+- Se agrega con `python3 tools/vb_diseno.py index.html` (después de `vb_post.py`); el código está en `tools/vb_diseno.js`.
