@@ -11,6 +11,8 @@ if 'invSortL' not in s: js=re.sub(r'/\* >>> p33-inventario\.js \*/.*?(?=/\* >>> 
 if 'A.padj' not in s: js=re.sub(r'/\* >>> p35-mermas\.js \*/.*?(?=/\* >>> p36)','',js,flags=re.S)
 # bases con otro enrutador (taller de SebaChavez): la pantalla se pinta con renderView() y se llama VIEW
 if 'function showPanel' not in s and 'function renderView' in s: js=js.replace('showPanel','renderView').replace('curScreen','VIEW')
+# p31 (Vender con fotos): sólo si el sistema no lo trae ya y tiene la grilla de Vender
+if 'function posV3After' in re.sub(r'<script id="vb-diseno">.*?</script>','',s,flags=re.S) or 'function posGrid' not in s: js=re.sub(r'/\* >>> p31-posv3\.js \*/.*?(?=/\* >>> p41)','',js,flags=re.S)
 s=re.sub(r'<script id="vb-diseno">.*?</script>\n?','',s,flags=re.S)
 i=s.rfind('</body>');s=s[:i]+'<script id="vb-diseno">'+js.replace('</script','<\\/script')+'</script>\n'+s[i:]
 open(p,'w',encoding='utf8').write(s);print('diseño ok',p)

@@ -94,3 +94,7 @@ Desarrollado por **Vincular Business** · Celular (387) 4484132 · https://www.v
 ## V27.59 · Fotos en el ticket y Apariencia (01/12/2026)
 - En Vender, cada línea del ticket muestra la foto del producto (o su inicial si todavía no tiene foto).
 - Configuración → Apariencia: Claro / Oscuro / Sistema con interruptores y «Tamaño de letra» Pequeña / Mediana / Grande (se guarda en cada equipo).
+
+## V27.60 · Demos iguales (01/12/2026)
+- Vender más visual (V27.39 de Almacén RAVE): «⚡ Más vendidos» arriba, tarjetas con foto o ícono y precio grande, ticket fijo y barra inferior en el celular.
+- El ticket usa el mismo ícono del producto cuando no tiene foto.
