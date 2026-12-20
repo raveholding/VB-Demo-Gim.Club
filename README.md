@@ -113,3 +113,6 @@ Desarrollado por **Vincular Business** · Celular (387) 4484132 · https://www.v
 - **Sin Centro Inteligente** en la demo (es del plan Pro y Total). «Menú y web» con Menú público y Legal.
 - Se aplica sobre el `index.html` publicado con `python3 tools/vb_v2.py index.html tools/vb_gym_rubro.js` (kit en `tools/vb2_kit.js`, armado desde la fuente de AlmacenRAVE).
 - **Elegir el rubro al abrir** (como las demás demos): gimnasio, box/CrossFit, bienestar (pilates, yoga, danza), academias (danza, teatro, modelaje), artes marciales, club deportivo (canchas y torneos) y personal trainer. «Cambiar rubro» en el ingreso o en Configuración → Rubro y módulos. `tools/vb_gym_rubro.js`.
+
+## V27.78 (fuente única)
+La demo ahora se arma desde AlmacenRAVE con la capa `fuente/modulos/capas/gimnasio` (`sh tools/demos/armar-demos.sh`). Sistema en verde, app del socio segura, 8 rubros al abrir.

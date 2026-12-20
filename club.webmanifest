@@ -6,8 +6,8 @@
   "standalone",
   "minimal-ui"
  ],
- "background_color": "#0a0a0a",
- "theme_color": "#0a0a0a",
+ "background_color": "#242220",
+ "theme_color": "#242220",
  "scope": "./",
  "icons": [
   {
@@ -28,8 +28,8 @@
   }
  ],
  "id": "./?app=club",
- "name": "Mi Gimnasio · Club",
- "short_name": "Mi Gimnasio",
+ "name": "Club VB",
+ "short_name": "Club VB",
  "description": "Tu tarjeta del Club, beneficios, pedidos y contacto con el local.",
  "start_url": "./#mitarjeta",
  "orientation": "portrait",

@@ -6,8 +6,8 @@
   "standalone",
   "minimal-ui"
  ],
- "background_color": "#0a0a0a",
- "theme_color": "#0a0a0a",
+ "background_color": "#242220",
+ "theme_color": "#242220",
  "scope": "./",
  "icons": [
   {
@@ -28,9 +28,9 @@
   }
  ],
  "id": "./?app=sistema",
- "name": "Mi Gimnasio · Sistema",
- "short_name": "Mi Gimnasio",
- "description": "Gestión del gimnasio: socios, cuotas, acceso, clases, rutinas, caja y atención al cliente.",
+ "name": "Gimnasio Demo · Sistema",
+ "short_name": "VB",
+ "description": "Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.",
  "start_url": "./#acceso",
  "orientation": "any",
  "categories": [
@@ -39,16 +39,16 @@
  ],
  "shortcuts": [
   {
-   "name": "Socios",
-   "url": "./#panel/gsocios"
+   "name": "Vender",
+   "url": "./#panel/vender"
   },
   {
-   "name": "Acceso",
-   "url": "./#panel/gacceso"
+   "name": "Reparto",
+   "url": "./#panel/reparto"
   },
   {
-   "name": "Atención al cliente",
-   "url": "./#panel/crm"
+   "name": "Mi hoja de ruta",
+   "url": "./#panel/copiloto"
   }
  ]
 }
